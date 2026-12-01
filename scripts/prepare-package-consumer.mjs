@@ -73,7 +73,8 @@ if (storeDirectory.length === 0) {
   throw new Error("pnpm did not return a package store path");
 }
 
-// The isolated consumer install ignores this repository's workspace policy.
+// The consumer ignores the root workspace, so pass the policy explicitly.
+// Keep zero intact to avoid pnpm's default waiting period for new releases.
 const minimumReleaseAge = run(pnpmCommand, ["config", "get", "minimumReleaseAge"], {
   captureOutput: true,
 });
