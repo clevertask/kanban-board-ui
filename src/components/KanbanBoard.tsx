@@ -2,6 +2,7 @@ import React, { Dispatch, SetStateAction, useEffect, useMemo, useRef, useState }
 import { createPortal } from "react-dom";
 import type { Modifiers, Sensors, UniqueIdentifier } from "@dnd-kit/abstract";
 import { CollisionPriority } from "@dnd-kit/abstract";
+import { batchDragAccessibility } from "../dragAccessibility";
 import { DragDropProvider, DragOverlay, useDroppable, type DragDropManager } from "@dnd-kit/react";
 import {
   PointerActivationConstraints,
@@ -371,6 +372,7 @@ export function KanbanBoard<T = Item>({
 
   return (
     <DragDropProvider
+      plugins={batchDragAccessibility}
       sensors={sensors}
       modifiers={modifiers}
       onDragStart={(event) => {
